@@ -1,0 +1,95 @@
+/* Reset básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Open Sans', sans-serif; }
+
+/* Títulos */
+button{ font-family: 'Open Sans', sans-serif; }
+
+/* Estilo do texto */
+.luckiest-guy-regular { font-family: "Luckiest Guy", cursive; font-weight: 400; font-style: normal; }
+.open-sans { font-family: "Open Sans", sans-serif; font-optical-sizing: auto; font-weight: 800; font-style: normal; font-variation-settings: "wdth" 100; }
+
+h1{ font-family: "Luckiest Guy", cursive; letter-spacing:1px; font-style: normal; color: #000000;font-size:2rem;}
+h2 { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 20px; color: #000000; }
+p { font-family: 'Open Sans', sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.6; }
+
+/* Remove margens padrão */
+body { margin: 0; padding: 0; }
+
+/* Header com imagem de fundo */
+.hero { background-image: url('head.png'); background-size: contain; background-position: center; background-repeat: no-repeat; height: 100vh; position: relative; display: flex; justify-content: center; align-items: center; text-align: center; }
+.hero h1{ color: #ffffff; font-size: 3rem; /* ou experimente 4rem, 5rem... */ line-height: 1.2; /* controla o espaçamento entre linhas */ word-break: break-word; /* quebra palavras longas */ white-space: normal; /* permite quebra de linha automática */ }
+.hero p{ color: #ffffff; }
+
+/* Conteúdo centralizado sobre a imagem */
+.hero-content { max-width: 800px; display: flex; flex-direction: column; gap: 20px; }
+
+.buttons { display: flex; flex-direction: row; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.buttons button:first-child { background-color: white; color: black; border: none; border-radius: 28px; padding: 10px 20px; font-size: 1rem; cursor: pointer; }
+.buttons button:last-child { background-color: black; color: white; border: none; border-radius: 28px; padding: 10px 20px; font-size: 1rem; cursor: pointer; }
+.buttons button:hover { opacity: 0.85; }
+
+/* Estilo base para todas as features */
+.feature-1{ display: grid; grid-template-columns: 140px repeat(5, 1fr) 140px; /* margem + 5 colunas + margem */ align-items: center; gap: 40px; padding: 60px 5%; }
+.feature-img-1 { grid-column: 2 / span 3; /* ocupa colunas 2, 3 e 4 */ }
+.feature-1 .feature-text{ grid-column: 5 / span 2; /* ocupa colunas 5 e 6 */ }
+
+.feature-2{ display: grid; grid-template-columns: 140px repeat(5, 1fr) 140px; /* margem + 5 colunas + margem */ align-items: center; gap: 40px; padding: 60px 5%; background-color:#F6F6F6; }
+.feature-img-2 { grid-column: 4 / span 4; /* ocupa colunas 5 e 6 */ }
+.feature-2 .feature-text { grid-column: 2 / span 2; /* ocupa colunas 2, 3 e 4 */ }
+
+.feature-3{ display: grid; grid-template-columns: 140px repeat(5, 1fr) 140px; /* margem + 5 colunas + margem */ align-items: center; gap: 40px; padding: 60px 5%; }
+.feature-img-3 { grid-column: 2 / span 3; /* ocupa colunas 2, 3 e 4 */ }
+.feature-3 .feature-text{ grid-column: 5 / span 2; /* ocupa colunas 5 e 6 */ }
+
+.feature-4 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; padding: 60px calc(5% + 180px); /* margem simulada dentro do padding */ box-sizing: border-box; background-color:#F6F6F6; }
+
+/* Feature 4 em coluna */
+footer { display: flex; flex-direction: column; /* empilha logo + texto */ align-items: center; /* centraliza horizontalmente */ justify-content: center; background-color: #23272A; padding: 40px 20px; /* espaço interno */ color: white; } 
+footer img { max-width: 8rem; max-height:8rem; width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  /* Hero */
+  .hero h1 {
+    font-size: 2rem; /* reduz o tamanho do título */
+  }
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  /* Botões empilhados */
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Features mudam de grid para coluna */
+  .feature-1,
+  .feature-2,
+  .feature-3 {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 10px;
+    gap: 20px;
+  }
+  
+  .feature-1 .feature-text,
+  .feature-2 .feature-text,
+  .feature-3 .feature-text,
+  .feature-img-1,
+  .feature-img-2,
+  .feature-img-3 {
+    grid-column: auto !important; /* ignora grid original */
+  }
+
+  /* Feature 4 ajusta padding */
+  .feature-4 {
+    padding: 40px 20px;
+  }
+
+  /* Footer centraliza e ajusta imagens */
+  footer img {
+    max-width: 50px;
+    max-height: 50px;
+  }
+}
